@@ -108,6 +108,8 @@ export function Docs() {
         ['GET /api/v1/kbs/{kb_id}', 'Its name and documents, with the status of each'],
         ['DELETE /api/v1/kbs/{kb_id}', 'Delete it and every document in it. 409 while a document is still being read'],
         ['POST /api/v1/convert with kb_id', 'Parse a document and keep it in that knowledge base until deleted. Poll and read it like any conversion'],
+        ['GET /api/v1/kbs/{kb_id}/chunks', 'Its documents split for search and RAG: text in Markdown, the headings above it, and the page and box it came from. Tables stay whole when they fit'],
+        ['GET /api/v1/kbs/{kb_id}/chunks?format=jsonl', 'The same, one chunk per line, to load into your own vector store. Also takes document_id= and max_chars= (200 to 20000, default 1500)'],
       ]))}
       {table('Parameters (multipart form)', 'Name', row([
         ['file or file_url', 'PDF, PNG, JPEG, WEBP, TIFF (first image), BMP or GIF'],
