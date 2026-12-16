@@ -11,6 +11,7 @@ import { Theme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import { useEffect, useState } from 'react';
 import { get, getKey, loadTypes, setKey, type Account, type Health, type RecordType } from './api';
+import { Chunks } from './pages/Chunks';
 import { Customers } from './pages/Customers';
 import { Docs } from './pages/Docs';
 import { Documents } from './pages/Documents';
@@ -117,7 +118,7 @@ function Shell({ mode, onToggle }: { mode: string; onToggle: () => void }) {
         {down.length > 0 && <Banner status="warning" container="section" title={`Not available right now: ${down.join(', ')}`} />}
         {page === 'statements' && (record ? <Review key={record} id={record} /> : <Statements />)}
         {page === 'doc' && record && (doc ? <RecordReview key={doc} id={doc} /> : <Records key={record} type={record} />)}
-        {page === 'kb' && <KnowledgeBases id={record} onOpen={open} />}
+        {page === 'kb' && (record && doc ? <Chunks key={doc} kb={record} doc={doc} /> : <KnowledgeBases id={record} onOpen={open} />)}
         {page === 'usage' && <Overview onOpen={open} />}
         {/* Stays mounted so a running job survives a visit to another page. */}
         <Playground intent={intent} active={page === 'playground'} />

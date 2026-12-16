@@ -9,9 +9,9 @@ import { Table } from '@astryxdesign/core/Table';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
-import { del, get, postJSON, type Job } from '../api';
+import { del, get, getBlob, postJSON, type Job } from '../api';
 import { UploadDialog } from '../UploadDialog';
-import { CopyButton, Page, Status, useNotify, when } from '../ui';
+import { CopyButton, download, Page, Status, useNotify, when } from '../ui';
 import type { Intent } from './Playground';
 
 type KB = { kb_id: string; name: string; created_at: string } & Record<string, unknown>;
@@ -84,10 +84,16 @@ function Detail({ id, onOpen }: { id: string; onOpen: (i: Intent) => void }) {
     } catch (e) { notify.fail(e); }
     load();
   };
+  const exportChunks = async () => {
+    try {
+      download(`${kb?.name ?? 'chunks'}.jsonl`, await getBlob(`/api/v1/kbs/${id}/chunks?format=jsonl`));
+    } catch (e) { notify.fail(e); }
+  };
   const upload = <Button label="Add documents" variant="primary" onClick={() => setUploading(true)} />;
   return (
     <Page title={kb?.name ?? 'Knowledge base'} subtitle="Documents here are kept until you delete them."
-      actions={<HStack gap={2}><Button label="Delete knowledge base" variant="ghost" onClick={() => setDoomed('kb')} />{upload}</HStack>}>
+      actions={<HStack gap={2}><Button label="Delete knowledge base" variant="ghost" onClick={() => setDoomed('kb')} />
+        {kb?.documents.some((d) => d.status === 'complete') && <Button label="Export chunks" clickAction={exportChunks} />}{upload}</HStack>}>
       <Breadcrumbs variant="supporting">
         <BreadcrumbItem href="#kb">Knowledge bases</BreadcrumbItem>
         <BreadcrumbItem isCurrent>{kb?.name ?? '…'}</BreadcrumbItem>
@@ -104,6 +110,7 @@ function Detail({ id, onOpen }: { id: string; onOpen: (i: Intent) => void }) {
             { key: 'created_at', header: 'Added', renderCell: (r) => when(r.created_at) },
             { key: 'actions', header: '', renderCell: (r) => (
               <HStack gap={1} hAlign="end">
+                <Button label="Chunks" size="sm" isDisabled={r.status !== 'complete'} onClick={() => go(`kb/${id}/${r.request_id}`)} />
                 <Button label="Open" size="sm" onClick={() => onOpen({ type: 'request', id: r.request_id, kind: 'convert' })} />
                 <Button label="Delete" size="sm" variant="ghost" isDisabled={running(r)} onClick={() => setDoomed(r)} />
               </HStack>
