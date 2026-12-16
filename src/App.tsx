@@ -1,4 +1,4 @@
-import { ArrowRightStartOnRectangleIcon, BanknotesIcon, BeakerIcon, BookOpenIcon, ChartBarIcon, CurrencyDollarIcon, DocumentTextIcon, HeartIcon, KeyIcon, MoonIcon, ReceiptPercentIcon, ShoppingBagIcon, SunIcon, TableCellsIcon, UserGroupIcon } from '@heroicons/react/24/outline';
+import { ArrowRightStartOnRectangleIcon, BanknotesIcon, BeakerIcon, BookOpenIcon, ChartBarIcon, CircleStackIcon, CurrencyDollarIcon, DocumentTextIcon, HeartIcon, KeyIcon, MoonIcon, ReceiptPercentIcon, ShoppingBagIcon, SunIcon, TableCellsIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import { AppShell } from '@astryxdesign/core/AppShell';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
@@ -15,6 +15,7 @@ import { Customers } from './pages/Customers';
 import { Docs } from './pages/Docs';
 import { Documents } from './pages/Documents';
 import { Keys } from './pages/Keys';
+import { KnowledgeBases } from './pages/KnowledgeBases';
 import { Overview } from './pages/Overview';
 import { Playground, type Intent } from './pages/Playground';
 import { RecordReview } from './pages/RecordReview';
@@ -26,6 +27,7 @@ import { Statements } from './pages/Statements';
 
 const nav = [
   { title: 'Work', items: [['statements', 'Bank statements', BanknotesIcon]] },
+  { title: 'Knowledge', items: [['kb', 'Knowledge bases', CircleStackIcon]] },
   { title: 'Account', items: [['usage', 'Usage', ChartBarIcon]] },
   { title: 'Developer API', items: [['playground', 'Playground', BeakerIcon], ['documents', 'Requests', DocumentTextIcon], ['schemas', 'Schemas', TableCellsIcon], ['keys', 'API keys', KeyIcon], ['docs', 'API reference', BookOpenIcon]] },
   { title: 'Operator', items: [['customers', 'Customers', UserGroupIcon]] },
@@ -115,6 +117,7 @@ function Shell({ mode, onToggle }: { mode: string; onToggle: () => void }) {
         {down.length > 0 && <Banner status="warning" container="section" title={`Not available right now: ${down.join(', ')}`} />}
         {page === 'statements' && (record ? <Review key={record} id={record} /> : <Statements />)}
         {page === 'doc' && record && (doc ? <RecordReview key={doc} id={doc} /> : <Records key={record} type={record} />)}
+        {page === 'kb' && <KnowledgeBases id={record} onOpen={open} />}
         {page === 'usage' && <Overview onOpen={open} />}
         {/* Stays mounted so a running job survives a visit to another page. */}
         <Playground intent={intent} active={page === 'playground'} />
