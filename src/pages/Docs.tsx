@@ -98,6 +98,17 @@ export function Docs() {
         ['POST /api/v1/statements/{id}/reset', 'Discard corrections'],
         ['GET /api/v1/statements/{id}/export?format=csv|xlsx', 'Download for a spreadsheet'],
       ]))}
+      {table('Export many at once', 'Endpoint', row([
+        ['GET /api/v1/records/export?type=', 'One .xlsx with every document of that type: a row per document and a sheet per line-item list. Rows to review are highlighted. Add ids=a,b to pick documents'],
+        ['GET /api/v1/statements/export', 'One .xlsx with every statement and all their transactions. Add ids=a,b to pick statements'],
+      ]))}
+      {table('Knowledge bases', 'Endpoint', row([
+        ['POST /api/v1/kbs', 'Create one: {"name": "HR policies"}. Returns kb_id'],
+        ['GET /api/v1/kbs', 'List yours'],
+        ['GET /api/v1/kbs/{kb_id}', 'Its name and documents, with the status of each'],
+        ['DELETE /api/v1/kbs/{kb_id}', 'Delete it and every document in it. 409 while a document is still being read'],
+        ['POST /api/v1/convert with kb_id', 'Parse a document and keep it in that knowledge base until deleted. Poll and read it like any conversion'],
+      ]))}
       {table('Parameters (multipart form)', 'Name', row([
         ['file or file_url', 'PDF, PNG, JPEG, WEBP, TIFF (first image), BMP or GIF'],
         ['output_format', 'markdown, html, json, chunks (comma separated). markdown_pages and html_pages hold the same text page by page'],
@@ -106,11 +117,13 @@ export function Docs() {
         ['webhook_url', 'Receives request_id, status and request_check_url when finished'],
         ['page_schema or schema_id', 'Extract only: the fields to fill'],
         ['checkpoint_id', 'Extract only: a finished conversion, to skip reading it again'],
+        ['kb_id', 'Convert only: keep the document in this knowledge base instead of letting it expire'],
       ]))}
       {table('Errors', 'Status', row([
         ['400', 'Bad input; the error field says what'],
         ['401', 'Missing, wrong or revoked key'],
         ['404', 'Not found in your account'],
+        ['409', 'The document is still being read'],
         ['410', 'The result has expired'],
         ['429', 'Rate limit or monthly page quota reached'],
       ]))}
