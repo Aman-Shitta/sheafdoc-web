@@ -10,10 +10,10 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
-import { del, get, loadTypes, postForm, type RecordItem, type RecordType } from '../api';
+import { del, get, getBlob, loadTypes, postForm, type RecordItem, type RecordType } from '../api';
 import { samples } from '../sample';
 import { UploadDialog } from '../UploadDialog';
-import { Page, useNotify, when } from '../ui';
+import { download, Page, useNotify, when } from '../ui';
 
 type Row = RecordItem & Record<string, unknown>;
 const running = (r: RecordItem) => r.status === 'queued' || r.status === 'processing';
@@ -50,9 +50,18 @@ export function Records({ type }: { type: string }) {
     && r.filename.toLowerCase().includes(search.toLowerCase()));
   const count = (rows ?? []).filter(needsWork).length;
   const name = info?.name ?? 'Documents';
+  // Exports what the filter and search are showing.
+  const exportShown = async () => {
+    try {
+      download(`${type}s.xlsx`, await getBlob(`/api/v1/records/export?type=${type}&ids=${shown.map((r) => r.request_id).join(',')}`));
+    } catch (e) { notify.fail(e); }
+  };
 
   return (
-    <Page title={`${name}s`} subtitle={info?.description ?? ''} actions={<Button label="Upload" variant="primary" onClick={() => setUploading(true)} />}>
+    <Page title={`${name}s`} subtitle={info?.description ?? ''} actions={<HStack gap={2}>
+      {!!rows?.length && <Button label={`Export ${shown.length} to Excel`} isDisabled={!shown.length} clickAction={exportShown} />}
+      <Button label="Upload" variant="primary" onClick={() => setUploading(true)} />
+    </HStack>}>
       {rows?.length === 0 ? (
         <EmptyState title={`Upload your first ${name.toLowerCase()}`}
           description="Every value is read, checked, and shown next to the page so you can correct it, then export to Excel or CSV."

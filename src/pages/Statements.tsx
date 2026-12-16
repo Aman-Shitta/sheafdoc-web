@@ -12,9 +12,9 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
-import { del, get, postForm, type StatementItem } from '../api';
+import { getBlob, del, get, postForm, type StatementItem } from '../api';
 import { sampleStatement } from '../sample';
-import { Page, useNotify, when } from '../ui';
+import { download, Page, useNotify, when } from '../ui';
 
 type Row = StatementItem & Record<string, unknown>;
 const running = (r: StatementItem) => r.status === 'queued' || r.status === 'processing';
@@ -74,10 +74,19 @@ export function Statements() {
   const shown = (rows ?? []).filter((r) => (filter === 'all' || (filter === 'review' ? needsWork(r) : !needsWork(r) && !running(r)))
     && r.filename.toLowerCase().includes(search.toLowerCase()));
   const count = (rows ?? []).filter(needsWork).length;
+  // Exports what the filter and search are showing.
+  const exportShown = async () => {
+    try {
+      download('statements.xlsx', await getBlob(`/api/v1/statements/export?ids=${shown.map((r) => r.request_id).join(',')}`));
+    } catch (e) { notify.fail(e); }
+  };
 
   return (
     <Page title="Statements" subtitle="Turn bank statements into checked transactions."
-      actions={<Button label="Upload statements" variant="primary" onClick={() => setUploading(true)} />}>
+      actions={<HStack gap={2}>
+        {!!rows?.length && <Button label={`Export ${shown.length} to Excel`} isDisabled={!shown.length} clickAction={exportShown} />}
+        <Button label="Upload statements" variant="primary" onClick={() => setUploading(true)} />
+      </HStack>}>
       {rows?.length === 0 ? (
         <EmptyState title="Upload your first statement"
           description="Every transaction is listed, the totals are checked against the printed balances, and you export to Excel or CSV."
