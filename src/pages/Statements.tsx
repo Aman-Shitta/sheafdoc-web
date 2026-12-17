@@ -13,7 +13,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
 import { getBlob, del, get, postForm, type StatementItem } from '../api';
-import { sampleStatement } from '../sample';
+import { SampleMenu } from '../sample';
 import { download, Page, useNotify, when } from '../ui';
 
 type Row = StatementItem & Record<string, unknown>;
@@ -69,7 +69,6 @@ export function Statements() {
     if (list.length === 1) go(`statements/${ids[0]}`);
     else load();
   };
-  const sample = () => sampleStatement().then((f) => upload([f]));
 
   const shown = (rows ?? []).filter((r) => (filter === 'all' || (filter === 'review' ? needsWork(r) : !needsWork(r) && !running(r)))
     && r.filename.toLowerCase().includes(search.toLowerCase()));
@@ -91,7 +90,7 @@ export function Statements() {
         <EmptyState title="Upload your first statement"
           description="Every transaction is listed, the totals are checked against the printed balances, and you export to Excel or CSV."
           actions={<HStack gap={2}><Button label="Upload statements" variant="primary" onClick={() => setUploading(true)} />
-            <Button label="Try a sample" isLoading={busy} onClick={sample} /></HStack>} />
+            <SampleMenu kind="statement" onPick={(f) => upload([f])} onError={notify.fail} /></HStack>} />
       ) : (
         <VStack gap={3}>
           <HStack gap={3} vAlign="center" wrap="wrap">
@@ -123,7 +122,7 @@ export function Statements() {
           <FileInput label="Statements" isLabelHidden mode="dropzone" isMultiple value={files} onChange={(f) => setFiles(f ? ([] as File[]).concat(f) : [])}
             accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff" />
           <HStack gap={2} hAlign="between">
-            <Button label="Try a sample" variant="ghost" onClick={sample} />
+            <SampleMenu kind="statement" variant="ghost" onPick={(f) => upload([f])} onError={notify.fail} />
             <Button label={files.length > 1 ? `Upload ${files.length} files` : 'Upload'} variant="primary" isDisabled={!files.length} isLoading={busy} onClick={() => upload(files)} />
           </HStack>
         </VStack>
