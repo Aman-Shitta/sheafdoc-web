@@ -111,6 +111,11 @@ export function Docs() {
         ['GET /api/v1/kbs/{kb_id}/chunks', 'Its documents split for search and RAG: text in Markdown, the headings above it, and the page and box it came from. Tables stay whole when they fit'],
         ['GET /api/v1/kbs/{kb_id}/chunks?format=jsonl', 'The same, one chunk per line, to load into your own vector store. Also takes document_id= and max_chars= (200 to 20000, default 1500)'],
       ]))}
+      {table('Search a knowledge base', 'Endpoint', row([
+        ['POST /api/v1/kbs/{kb_id}/search', 'Send {"query": "how many sick days do I get", "limit": 8}. Returns the best chunks, each with its document, section, page and box'],
+        ['mode in the response', '"hybrid" matches by meaning and by keywords. "keyword" means no embedding model is configured or none of the documents is indexed yet'],
+        ['indexing in the response', 'How many documents are still being indexed. They are searched by keyword until they finish'],
+      ]))}
       {table('Parameters (multipart form)', 'Name', row([
         ['file or file_url', 'PDF, PNG, JPEG, WEBP, TIFF (first image), BMP or GIF'],
         ['output_format', 'markdown, html, json, chunks (comma separated). markdown_pages and html_pages hold the same text page by page'],

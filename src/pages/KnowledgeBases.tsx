@@ -10,6 +10,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
 import { del, get, getBlob, postJSON, type Job } from '../api';
+import { Search } from './Search';
 import { UploadDialog } from '../UploadDialog';
 import { CopyButton, download, Page, Status, useNotify, when } from '../ui';
 import type { Intent } from './Playground';
@@ -98,6 +99,7 @@ function Detail({ id, onOpen }: { id: string; onOpen: (i: Intent) => void }) {
         <BreadcrumbItem href="#kb">Knowledge bases</BreadcrumbItem>
         <BreadcrumbItem isCurrent>{kb?.name ?? '…'}</BreadcrumbItem>
       </Breadcrumbs>
+      {kb?.documents.some((d) => d.status === 'complete') && <Search kb={id} />}
       <HStack gap={2} vAlign="center"><CopyButton text={id} label="Copy kb_id" /></HStack>
       {kb?.documents.length === 0 ? (
         <EmptyState title="No documents yet" description="Add PDFs, scans or photos. You can select several at once." actions={upload} />

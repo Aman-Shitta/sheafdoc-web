@@ -57,7 +57,7 @@ export function App() {
 
 function Shell({ mode, onToggle }: { mode: string; onToggle: () => void }) {
   const [route, setPage] = useState(fromURL);
-  const [page, record, doc] = route.split('/'); // record: a statement id, or a document type
+  const [page, record, doc, part] = route.split('/'); // record: a statement id, or a document type
   const [types, setTypes] = useState<RecordType[]>([]);
   const [signedIn, setSignedIn] = useState(!!getKey());
   const [intent, setIntent] = useState<Intent>(null);
@@ -118,7 +118,7 @@ function Shell({ mode, onToggle }: { mode: string; onToggle: () => void }) {
         {down.length > 0 && <Banner status="warning" container="section" title={`Not available right now: ${down.join(', ')}`} />}
         {page === 'statements' && (record ? <Review key={record} id={record} /> : <Statements />)}
         {page === 'doc' && record && (doc ? <RecordReview key={doc} id={doc} /> : <Records key={record} type={record} />)}
-        {page === 'kb' && (record && doc ? <Chunks key={doc} kb={record} doc={doc} /> : <KnowledgeBases id={record} onOpen={open} />)}
+        {page === 'kb' && (record && doc ? <Chunks key={`${doc}/${part ?? ''}`} kb={record} doc={doc} initial={part === undefined ? undefined : Number(part)} /> : <KnowledgeBases id={record} onOpen={open} />)}
         {page === 'usage' && <Overview onOpen={open} />}
         {/* Stays mounted so a running job survives a visit to another page. */}
         <Playground intent={intent} active={page === 'playground'} />
