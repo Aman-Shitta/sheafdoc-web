@@ -11,7 +11,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { useEffect, useState } from 'react';
 import { go } from '../App';
 import { del, get, getBlob, loadTypes, postForm, type RecordItem, type RecordType } from '../api';
-import { samples } from '../sample';
+import { SampleMenu } from '../sample';
 import { UploadDialog } from '../UploadDialog';
 import { download, Page, useNotify, when } from '../ui';
 
@@ -66,10 +66,10 @@ export function Records({ type }: { type: string }) {
         <EmptyState title={`Upload your first ${name.toLowerCase()}`}
           description="Every value is read, checked, and shown next to the page so you can correct it, then export to Excel or CSV."
           actions={<HStack gap={2}><Button label="Upload" variant="primary" onClick={() => setUploading(true)} />
-            <Button label="Try a sample" clickAction={async () => {
+            <SampleMenu kind={type} onError={notify.fail} onPick={async (file) => {
               const form = new FormData();
               form.set('type', type);
-              form.set('file', await samples[type]());
+              form.set('file', file);
               try { go(`doc/${type}/${(await postForm<{ request_id: string }>('/api/v1/records', form)).request_id}`); } catch (e) { notify.fail(e); }
             }} /></HStack>} />
       ) : (
@@ -97,7 +97,7 @@ export function Records({ type }: { type: string }) {
         </VStack>
       )}
       <UploadDialog isOpen={uploading} onClose={() => setUploading(false)} endpoint="/api/v1/records" fields={{ type }} title={`Upload ${name.toLowerCase()}s`}
-        subtitle="PDF, or a photo or scan of each page." sample={samples[type]}
+        subtitle="PDF, or a photo or scan of each page." sample={type}
         onUploaded={(ids) => (ids.length === 1 ? go(`doc/${type}/${ids[0]}`) : load())} />
       <AlertDialog isOpen={!!doomed} onOpenChange={(o) => !o && setDoomed(undefined)} title="Delete this document?"
         description={`The file, its values and your corrections for ${doomed?.filename ?? ''} will be permanently removed.`} actionLabel="Delete"
