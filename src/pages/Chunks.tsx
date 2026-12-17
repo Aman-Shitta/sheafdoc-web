@@ -14,14 +14,20 @@ type Chunk = { index: number; type: 'text' | 'table'; section: string[]; text: s
 type Loaded = { filename: string; pages: PageInfo[]; chunks: Chunk[] };
 
 /** A document split into chunks, next to the pages they came from. */
-export function Chunks({ kb, doc }: { kb: string; doc: string }) {
+export function Chunks({ kb, doc, initial }: { kb: string; doc: string; initial?: number }) {
   const [data, setData] = useState<Loaded>();
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<number>();
   const notify = useNotify();
   useEffect(() => {
-    get<Loaded>(`/api/v1/kbs/${kb}/chunks?document_id=${doc}`).then(setData).catch(notify.fail);
-  }, [kb, doc]);
+    get<Loaded>(`/api/v1/kbs/${kb}/chunks?document_id=${doc}`).then((loaded) => {
+      setData(loaded);
+      const c = loaded.chunks.find((x) => x.index === initial);
+      if (!c) return;
+      setSelected(c.index);
+      setPage(Math.max(0, loaded.pages.findIndex((p) => p.page === c.pages[0])));
+    }).catch(notify.fail);
+  }, [kb, doc, initial]);
 
   const current = data?.pages[page];
   const chunk = data?.chunks.find((c) => c.index === selected);
@@ -58,7 +64,8 @@ export function Chunks({ kb, doc }: { kb: string; doc: string }) {
         )}
         <VStack gap={3}>
           {data?.chunks.map((c) => (
-            <button key={c.index} type="button" onClick={() => choose(c)} aria-pressed={c.index === selected}
+            <button key={c.index} type="button" onClick={() => choose(c)}
+              ref={c.index === initial ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined} aria-pressed={c.index === selected}
               style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'block', padding: 'var(--spacing-3)', borderRadius: 'var(--radius-2)',
                 border: `1px solid ${c.index === selected ? 'var(--color-accent)' : 'color-mix(in srgb, currentColor 15%, transparent)'}`,
                 background: c.index === selected ? 'var(--color-accent-muted)' : 'transparent' }}>
