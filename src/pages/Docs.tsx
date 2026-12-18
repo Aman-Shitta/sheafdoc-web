@@ -13,15 +13,15 @@ function examples(base: string): Record<string, [string, string]> {
   return {
     curl: ['bash', `# 1. submit
 curl ${base}/api/v1/extract \\
-  -H "X-API-Key: $PAPERLANE_KEY" \\
+  -H "X-API-Key: $SHEAFDOC_KEY" \\
   -F file=@invoice.pdf \\
   -F 'page_schema=${schema}'
 
 # 2. poll request_check_url until status is "complete" or "failed"
-curl ${base}/api/v1/extract/REQUEST_ID -H "X-API-Key: $PAPERLANE_KEY"`],
+curl ${base}/api/v1/extract/REQUEST_ID -H "X-API-Key: $SHEAFDOC_KEY"`],
     Python: ['python', `import json, os, time, requests
 
-headers = {"X-API-Key": os.environ["PAPERLANE_KEY"]}
+headers = {"X-API-Key": os.environ["SHEAFDOC_KEY"]}
 with open("invoice.pdf", "rb") as f:
     r = requests.post("${base}/api/v1/extract", headers=headers,
                       files={"file": f}, data={"page_schema": json.dumps(${schema})})
@@ -33,7 +33,7 @@ while (res := requests.get(url, headers=headers).json())["status"] in ("queued",
 print(res.get("extraction_schema_json") or res["error"])`],
     JavaScript: ['javascript', `import { openAsBlob } from "node:fs";
 
-const headers = { "X-API-Key": process.env.PAPERLANE_KEY };
+const headers = { "X-API-Key": process.env.SHEAFDOC_KEY };
 const form = new FormData();
 form.set("file", await openAsBlob("invoice.pdf"), "invoice.pdf");
 form.set("page_schema", JSON.stringify(${schema}));

@@ -1,4 +1,4 @@
-const KEY = 'paperlane.key';
+const KEY = 'sheafdoc.key';
 
 // A key passed as #key=... (printed by start.sh) is stored and removed from the address bar.
 const fromHash = new URLSearchParams(location.hash.slice(1)).get('key');
@@ -62,7 +62,7 @@ export const putJSON = async <T>(path: string, body: unknown): Promise<T> =>
   (await send(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
 
 // The operator token lives only for the browser tab.
-const ADMIN = 'paperlane.admin';
+const ADMIN = 'sheafdoc.admin';
 export const getAdminToken = () => sessionStorage.getItem(ADMIN) ?? '';
 export const setAdminToken = (t: string) => (t ? sessionStorage.setItem(ADMIN, t) : sessionStorage.removeItem(ADMIN));
 

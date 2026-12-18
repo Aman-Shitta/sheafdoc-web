@@ -42,10 +42,10 @@ export const go = (page: string) => { location.hash = page; };
 
 export function App() {
   const [mode, setMode] = useState<'light' | 'dark'>(() =>
-    (localStorage.getItem('paperlane.mode') as 'light' | 'dark') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    (localStorage.getItem('sheafdoc.mode') as 'light' | 'dark') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   const toggle = () => {
     const next = mode === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('paperlane.mode', next);
+    localStorage.setItem('sheafdoc.mode', next);
     setMode(next);
   };
   return (
@@ -85,7 +85,7 @@ function Shell({ mode, onToggle }: { mode: string; onToggle: () => void }) {
     <AppShell
       sideNav={
         <SideNav
-          header={<SideNavHeading heading="Paperlane" subheading={name} icon={<Icon icon={DocumentTextIcon} size="lg" />} headingHref="#statements" />}
+          header={<SideNavHeading heading="Sheafdoc" subheading={name} icon={<Icon icon={DocumentTextIcon} size="lg" />} headingHref="#statements" />}
           footer={
             <VStack gap={2}>
               <HStack gap={2} vAlign="center">

@@ -1,19 +1,19 @@
-# Paperlane web
+# Sheafdoc web
 
-The web app for [Paperlane](https://github.com/<your-account>/paperlane), an
+The web app for [Sheafdoc](https://github.com/Aman-Shitta/sheafdoc), an
 open-source engine that turns documents into checked, structured data. React,
 [Astryx](https://github.com/meta/astryx) and Vite, run with Bun.
 
 ## Run it
 
-You need the [backend](https://github.com/<your-account>/paperlane) and
+You need the [backend](https://github.com/Aman-Shitta/sheafdoc) and
 [Bun](https://bun.sh) 1.3+.
 
 **With the backend (simplest).** Clone this repository into the backend's `web/`
 folder. `./scripts/start.sh` then builds it and serves it from the API.
 
 ```bash
-git clone https://github.com/<your-account>/paperlane-web web
+git clone https://github.com/Aman-Shitta/sheafdoc-web web
 ```
 
 **On its own, with hot reload.** Start the backend on `127.0.0.1:8700`, then:

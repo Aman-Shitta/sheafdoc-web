@@ -29,7 +29,7 @@ export function SignIn({ onDone }: { onDone: () => void }) {
       <VStack gap={4} hAlign="center" width={400}>
         <VStack gap={2} hAlign="center">
           <Icon icon={DocumentTextIcon} size="lg" />
-          <Text type="large">Paperlane</Text>
+          <Text type="large">Sheafdoc</Text>
         </VStack>
         <Card padding={8} width="100%">
           <VStack gap={4} hAlign="stretch">

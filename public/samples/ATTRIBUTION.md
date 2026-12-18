@@ -1,7 +1,7 @@
 # Sample documents
 
 These are offered by the "Try a sample" menus. The `-simple` files were drawn for
-paperlane (see `samples/make.py` in the main repository). The others come,
+sheafdoc (see `samples/make.py` in the main repository). The others come,
 unmodified apart from their file names, from these public datasets:
 
 | File | Source | Original file | Licence |
